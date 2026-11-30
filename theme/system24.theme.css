@@ -96,7 +96,16 @@ body {
         background: var(--background-gradient-high, transparent);
     }
 
-    .custom-theme-background :is(.chatContent_z_gUBg, .messagesWrapper_8AE1Qq) {
+    .custom-theme-background .chat_z_gUBg > .subtitleContainer_z_gUBg {
+        background: var(--background-gradient-lower, transparent);
+    }
+
+    .theme-light.custom-theme-background .chat_z_gUBg > .subtitleContainer_z_gUBg {
+        background: var(--background-gradient-lowest, transparent);
+    }
+
+    .custom-theme-background :is(.chatContent_z_gUBg, .messagesWrapper_8AE1Qq),
+    .custom-theme-background .content_z_gUBg > aside > .outer_P1YEjQ.user-profile-sidebar:not(.custom-user-profile-theme) {
         background: var(--background-gradient-chat, transparent);
     }
 
