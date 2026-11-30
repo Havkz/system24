@@ -84,6 +84,30 @@ body {
     --label-font-weight: 500; /* font weight of labels */
 }
 
+/* Use Discord's own gradient tiers instead of Midnight's solid panel fills. */
+@container root style(--colors: off) {
+    .custom-theme-background :is(
+        .sidebarList_pog62O,
+        .container_86es0b,
+        .content_z_gUBg > .membersWrap_86es0b,
+        .peopleColumn_zrUwGA,
+        .nowPlayingColumn_zrUwGA
+    ) {
+        background: var(--background-gradient-high, transparent);
+    }
+
+    .custom-theme-background :is(.chatContent_z_gUBg, .messagesWrapper_8AE1Qq) {
+        background: var(--background-gradient-chat, transparent);
+    }
+
+    /* A separated chat needs the gradient on its message frame only. */
+    @container body style(--custom-chatbar: separated) {
+        .custom-theme-background .chatContent_z_gUBg {
+            background: none;
+        }
+    }
+}
+
 /* Keep only System24's labeled frames square without changing their contents. */
 @container body style(--panel-labels: on) {
     .guilds_pog62O,

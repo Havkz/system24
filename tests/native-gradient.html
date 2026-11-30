@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>System24 native gradient regression test</title>
+<link rel="stylesheet" href="../theme/system24.theme.css">
+<style>
+    :root {
+        --background-base-lower: rgb(31, 32, 33);
+        --border-subtle: rgb(57, 58, 59);
+    }
+    .custom-theme-background {
+        --background-gradient-high: linear-gradient(#302040, #602050);
+        --background-gradient-chat: linear-gradient(#102040, #402050);
+    }
+    .bg_Fd0FEH { background-image: linear-gradient(#102040, #602050); }
+    .selected-row { background-color: rgb(56, 57, 58); }
+    .custom-user-profile-theme { background-color: rgb(80, 81, 82); }
+</style>
+<main id="app-mount">
+    <div class="bg_Fd0FEH"></div>
+    <nav class="sidebarList_pog62O"><div class="selected-row">Selected channel</div></nav>
+    <section class="chatContent_z_gUBg">Chat</section>
+    <section class="messagesWrapper_8AE1Qq">Separated chat</section>
+    <section class="peopleColumn_zrUwGA">Friends list</section>
+    <section class="nowPlayingColumn_zrUwGA">Active now</section>
+    <aside class="custom-user-profile-theme">Profile gradient marker only</aside>
+</main>
+<pre id="result">PENDING</pre>
+<script>
+    const test = () => {
+        const root = document.documentElement;
+        const result = document.querySelector('#result');
+        const panels = document.querySelectorAll('nav, section');
+        const color = element => getComputedStyle(element).backgroundColor;
+        const image = element => getComputedStyle(element).backgroundImage;
+        const check = (pass, label) => { if (!pass) throw new Error(label); };
+        const transparent = 'rgba(0, 0, 0, 0)';
+        try {
+            const [sidebar, chat, messages, friends, active] = panels;
+            const border = getComputedStyle(sidebar).borderTopWidth;
+            check(border === '2px', 'Upstream stylesheet did not load');
+            check(color(sidebar) === 'rgb(31, 32, 33)', 'Normal theme or profile-only gradient changed the sidebar');
+            root.classList.add('custom-theme-background');
+            for (const list of [sidebar, friends, active]) {
+                check(image(list).includes('rgb(48, 32, 64)'), `${list.className} is missing the native list gradient`);
+                check(color(list) === transparent, `${list.className} still has a solid fill`);
+            }
+            check(image(messages).includes('rgb(16, 32, 64)'), 'Separated chat is missing the native chat gradient');
+            check(image(chat) === 'none', 'Separated chat draws its gradient twice');
+            check(getComputedStyle(sidebar).borderTopWidth === border, 'Panel border changed');
+            check(getComputedStyle(document.querySelector('.bg_Fd0FEH')).backgroundImage.startsWith('linear-gradient'), 'Native gradient was removed');
+            check(color(document.querySelector('.selected-row')) === 'rgb(56, 57, 58)', 'Selected row was flattened');
+            check(color(document.querySelector('.custom-user-profile-theme')) === 'rgb(80, 81, 82)', 'Profile colors changed');
+            root.style.setProperty('--colors', 'on');
+            check(color(sidebar) !== transparent && image(sidebar) === 'none', 'System24 custom palette was overridden');
+            result.textContent = 'PASS: native gradient, solid theme, custom palette, borders, and selection';
+        } catch (error) {
+            result.textContent = `FAIL: ${error.message}`;
+        } finally {
+            root.style.removeProperty('--colors');
+        }
+    };
+    window.addEventListener('load', test);
+</script>
