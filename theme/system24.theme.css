@@ -1,11 +1,11 @@
 /**
- * @name system24
- * @description a tui-style discord theme.
+ * @name system24 (Havkz Edition)
+ * @description A TUI-style Discord theme with square panel frames, softer hover glows, and native colors by default.
  * @author refact0r
  * @version 2.1.0
  * @invite nz87hXyvcy
- * @website https://github.com/refact0r/system24
- * @source https://github.com/refact0r/system24/blob/master/theme/system24.theme.css
+ * @website https://github.com/Havkz/system24
+ * @source https://github.com/Havkz/system24/blob/main/theme/system24.theme.css
  * @authorId 508863359777505290
  * @authorLink https://www.refact0r.dev
  * @donate https://ko-fi.com/refact0r
@@ -34,7 +34,7 @@ body {
 
     /* top bar options */
     --top-bar-height: var(--gap); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
-    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, serverlist: move inbox button to server list, titlebar: move inbox button to channel titlebar (will hide title) */
     --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
     --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
 
@@ -69,8 +69,8 @@ body {
     --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
 
     /* unrounding options */
-    --unrounding: on; /* off: default, on: remove rounded corners from panels */
-    --round-pfp: off; /* off: square profile pictures, on: rounded profile pictures (Discord default) */
+    --unrounding: off; /* use native Discord corners outside the labeled panels */
+    --round-pfp: on; /* keep the native avatar masks if unrounding is enabled again */
     --remove-pfp-decor: off; /* off: default, on: remove profile picture decorations */
 
     /* styling options */
@@ -84,9 +84,131 @@ body {
     --label-font-weight: 500; /* font weight of labels */
 }
 
+/* Keep only System24's labeled frames square without changing their contents. */
+@container body style(--panel-labels: on) {
+    .guilds_pog62O,
+    .panels_pog62O,
+    .sidebarList_pog62O,
+    .subtitleContainer_z_gUBg,
+    .messagesWrapper_8AE1Qq,
+    .channelTextArea_z_gUBg,
+    .content_z_gUBg > .membersWrap_86es0b,
+    .container_86es0b,
+    .container_zrUwGA > .container_ybUK7Z,
+    .peopleColumn_zrUwGA,
+    .nowPlayingColumn_zrUwGA,
+    .container_FrbQJp > .container_ybUK7Z,
+    .callContainer_hbKzX7,
+    .content_z_gUBg > aside:has(> .outer_P1YEjQ) {
+        border-radius: 0 !important;
+
+        /* Feather the label backdrop while keeping the frame out of the text. */
+        &::after {
+            top: -14px;
+            left: 4px;
+            padding: 4px 8px;
+            mask-image:
+                linear-gradient(90deg, transparent, black 7px, black calc(100% - 7px), transparent),
+                linear-gradient(transparent, black 4px, black calc(100% - 4px), transparent);
+            mask-composite: intersect;
+            pointer-events: none;
+            box-shadow: none;
+            text-shadow: none;
+            filter: none;
+        }
+    }
+
+    /* Keep the label outside the profile card so it is not clipped by the card. */
+    .content_z_gUBg > aside:has(> .outer_P1YEjQ) {
+        position: relative;
+        overflow: visible !important;
+
+        & > .outer_P1YEjQ,
+        & > .outer_P1YEjQ > .inner_P1YEjQ {
+            border-radius: 0 !important;
+        }
+
+        &::after {
+            content: 'Profile';
+            display: block;
+            position: absolute;
+            color: var(--label-color);
+            background-color: var(--background-base-low);
+            z-index: 100;
+            font-size: 16px;
+            font-weight: var(--label-font-weight);
+            transition: color var(--border-hover-transition);
+        }
+
+        &.aside_HbUF2J:has(> .outer_P1YEjQ.user-profile-sidebar)::after {
+            left: calc(var(--gap) + 4px);
+        }
+
+        &:has(> .outer_P1YEjQ:hover)::after {
+            color: var(--label-hover-color);
+        }
+    }
+
+    /* The full-width account row and its nameplate sit flush against the frame. */
+    .panels_pog62O .container_g6VwXp,
+    .panels_pog62O .container_g6VwXp .container_AFi54G {
+        border-radius: 0 !important;
+    }
+}
+
+/* Match Midnight's panel frames, plus Discord's standalone settings modal. */
+@media (hover: hover) {
+    :is(
+        .modal__F9ieB,
+        .container_dvN-MP,
+        .container_rhYbEd > .toolbar_rhYbEd,
+        .container_rhYbEd > .contentContainer_rhYbEd,
+        .guilds_pog62O,
+        .sidebarList_pog62O,
+        .panels_pog62O,
+        .chat_z_gUBg > .subtitleContainer_z_gUBg,
+        /* Avoid lighting the composer through its shared chat wrapper. */
+        .messagesWrapper_8AE1Qq,
+        .channelTextArea_z_gUBg,
+        .wrapper_ST_Y69,
+        .container_86es0b,
+        .content_z_gUBg > .membersWrap_86es0b,
+        .container_zrUwGA > .container_ybUK7Z,
+        .container_nMe-a6 > :is(.container_ybUK7Z, .content_z_gUBg),
+        .homeWrapper_8iSxT3 > .container_ybUK7Z,
+        .container_FrbQJp > .container_ybUK7Z,
+        .container_UU236g > .container_ybUK7Z,
+        .peopleColumn_zrUwGA,
+        .nowPlayingColumn_zrUwGA,
+        .mainPageScroller_IRnLy8,
+        .headerBar_tSk_LE,
+        .scroller_jkJlMe,
+        .shop_Mqg79R,
+        .content_z_gUBg > aside > .outer_P1YEjQ,
+        .searchResultsWrap_QHVbp3,
+        .container_BkGrJJ,
+        .chat_UU236g,
+        .container_I4BhVZ,
+        .callContainer_hbKzX7,
+        .callContainer_DwQMm_,
+        .chat_z_gUBg > :is(.header_zjGJlN, .scrollerBase_tqapBM, .header_xTP3zy, .container_xTP3zy)
+    ):hover {
+        --system24-glow-color: var(--border-hover, var(--brand-360, #aa97ff));
+        box-shadow:
+            0 0 6px color-mix(in srgb, var(--system24-glow-color) 65%, transparent),
+            0 0 18px color-mix(in srgb, var(--system24-glow-color) 36%, transparent);
+    }
+}
+
+/* Discord normally hides the account name until the friend row is hovered. */
+.peopleListItem_y75PxA .discriminator_jPuNMC {
+    visibility: visible;
+    color: #8a8a8a;
+}
+
 /* color options */
 :root {
-    --colors: on; /* off: discord default colors, on: midnight custom colors */
+    --colors: off; /* off: discord default colors, on: midnight custom colors */
 
     /* text colors */
     --text-0: var(--bg-4); /* text on colored elements */

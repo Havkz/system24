@@ -1,108 +1,31 @@
-<img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/preview.png">
+# system24 · Havkz Edition
 
-# system24
+[![BetterDiscord theme](https://img.shields.io/badge/BetterDiscord-theme-2563eb?style=flat-square)](https://betterdiscord.app/)
+[![MIT license](https://img.shields.io/badge/license-MIT-1e40af?style=flat-square)](LICENSE)
 
-a customizable, tui-style discord theme. inspired by [spicetify text theme](https://github.com/spicetify/spicetify-themes/tree/master/text).
+A fork of [refact0r/system24](https://github.com/refact0r/system24) that keeps the terminal-style layout while preserving Discord’s native colors and rounded controls by default.
 
-<img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/system24.png">
+## What this fork changes
 
-## install
+- **Square panel frames, rounded controls.** Labeled sections keep their square outlines, while avatars, server icons, and switches retain their native shapes. The account panel stays flush against its frame.
+- **Softer hover outlines.** Two layers of glow fade around supported panels, including Settings. The composer lights up independently of the message pane.
+- **An explicit DM profile frame.** The right-hand profile sidebar has a `Profile` label, without changing standalone profile popouts.
+- **More legible friend names.** Account names in the Friends list stay visible in gray without requiring hover.
 
-### vencord/betterdiscord (or any client that supports theme files)
+## Install in BetterDiscord
 
-1. download the theme file, [`system24.theme.css`](https://github.com/refact0r/system24/blob/main/theme/system24.theme.css). (there should be a download button at the top right of the page)
-2. drag `system24.theme.css` into your theme folder. (there should be a button to open the theme folder in theme settings)
-3. (optional) customize the theme by opening `system24.theme.css` and editing the CSS variables within.
+1. Download [`system24.theme.css`](https://raw.githubusercontent.com/Havkz/system24/main/theme/system24.theme.css) using **Save link as**.
+2. Open **User Settings → BetterDiscord → Themes → Open Themes Folder** and copy the file there. If replacing an existing `system24.theme.css`, save a backup outside that folder first.
+3. Disable the original System24 theme if it is active, then enable **system24 (Havkz Edition)**.
 
-### install through link
+## Customize and develop
 
-add `https://refact0r.github.io/system24/build/system24.css` to your theme import links. you will need to copy the theme variables to your quickcss in order to customize the theme.
+Edit the CSS variables in [`theme/system24.theme.css`](theme/system24.theme.css). `--colors: off` keeps the client palette, `--unrounding: off` disables global squaring, and `--panel-labels: on` enables the labeled frames. The [upstream flavors](https://github.com/refact0r/system24/tree/main/theme/flavors) are unchanged and do not include this fork’s overrides.
 
-## flavors
+The installable theme imports the hosted System24 base, which in turn imports midnight. The fork’s overrides are in the installable file, not the generated base. To rebuild the inherited base locally, run `npm run build` with Node.js installed. See the [browser](docs/BROWSER_DEV.md) and [desktop](docs/DESKTOP_DEV.md) notes for upstream development workflows.
 
-flavors are preset customizations for system24.
+**Compatibility:** The fork targets BetterDiscord and relies on Discord’s internal CSS classes. A Discord or upstream theme update can affect individual panels. The fork does not include other local themes or plugins.
 
-to use a flavor, follow the install instructions above but download the flavor theme file of your choice instead of `system24.theme.css`. click a flavor name below to open its theme file, or click a preview image to view it at full size.
+## Credits and license
 
-<table>
-    <tr>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-light.theme.css"><b>light</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/light.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/light.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-auto.theme.css"><b>auto</b></a> (follows system theme)<br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/auto.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/auto.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-catppuccin-mocha.theme.css"><b>catppuccin mocha</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/catppuccin-mocha.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/catppuccin-mocha.jpg"></a>
-        </td>
-    </tr>
-    <tr>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-catppuccin-macchiato.theme.css"><b>catppuccin macchiato</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/catppuccin-macchiato.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/catppuccin-macchiato.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-everforest.theme.css"><b>everforest</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/everforest.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/everforest.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-rose-pine.theme.css"><b>rose pine</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/rose-pine.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/rose-pine.jpg"></a>
-        </td>
-    </tr>
-    <tr>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-rose-pine-moon.theme.css"><b>rose pine moon</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/rose-pine-moon.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/rose-pine-moon.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-tokyo-night.theme.css"><b>tokyo night</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/tokyo-night.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/tokyo-night.jpg"></a>
-        </td>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-nord.theme.css"><b>nord</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/nord.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/nord.jpg"></a>
-        </td>
-    </tr>
-    <tr>
-        <td width="33%">
-            <a href="https://github.com/refact0r/system24/blob/main/theme/flavors/system24-vencord.theme.css"><b>vencord</b></a><br>
-            <a href="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/vencord.png"><img src="https://raw.githubusercontent.com/refact0r/system24/main/assets/flavors/thumbs/vencord.jpg"></a>
-        </td>
-        <td width="33%"></td>
-        <td width="33%"></td>
-    </tr>
-</table>
-
-## discord server
-
-need help? want to give feedback? want to be notified about upcoming changes? join <https://discord.gg/nz87hXyvcy>
-
-## contributing
-
-this theme depends on [midnight](https://github.com/refact0r/midnight-discord) for its core styles. if you're looking to contribute, please consider which theme you actually want to work on. feel free to open an issue and ask if you're unsure.
-
-this theme uses a dev script to check for changes in the /src .css files and combine them into a build file in /build. note that both the /src files and the /build file are tracked in git, so any changes you contribute should exist in both places!!
-
-to run locally:
-
-1. clone the repository.
-2. run `npm i`.
-3. create a `.env` file in the project root with the paths of any local theme files you want to update (comma separated)
-
-```
-DEV_OUTPUT_PATH=C:\Users\USERNAME\AppData\Roaming\Vencord\themes\system24-dev.theme.css
-```
-
-1. run `npm run dev`.
-2. make changes to any file in `/src` or the main theme file. the local theme files you listed will automatically be updated, along with the build file in `/build`.
-3. make a pull request with your changes!
-
-## credits
-
-[spicetify text theme](https://github.com/spicetify/spicetify-themes/tree/master/text) for primary design inspiration.
-
-thanks to all the [contributors](https://github.com/refact0r/system24/graphs/contributors)!
+Original theme by [refact0r](https://github.com/refact0r), based on [midnight](https://github.com/refact0r/midnight-discord) and inspired by the [Spicetify Text theme](https://github.com/spicetify/spicetify-themes/tree/master/text). The original [MIT license](LICENSE) and copyright notice are retained.
