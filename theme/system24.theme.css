@@ -224,6 +224,11 @@ body {
     }
 }
 
+/* Give server-tag lettering slightly more space than the adjacent username. */
+.tagText_k8jyN7 {
+    letter-spacing: 0.03em;
+}
+
 /* Discord normally hides the account name until the friend row is hovered. */
 .peopleListItem_y75PxA .discriminator_jPuNMC {
     visibility: visible;

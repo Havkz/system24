@@ -18,6 +18,7 @@
 <main id="app-mount">
     <div class="bg_Fd0FEH"></div>
     <nav class="sidebarList_pog62O"><div class="selected-row">Selected channel</div></nav>
+    <div style="font-size: 12px"><span id="username">Example</span> <span class="tagText_k8jyN7">TAG</span></div>
     <section class="chatContent_z_gUBg">Chat</section>
     <section class="messagesWrapper_8AE1Qq">Separated chat</section>
     <section class="peopleColumn_zrUwGA">Friends list</section>
@@ -52,6 +53,9 @@
             check(color(document.querySelector('.custom-user-profile-theme')) === 'rgb(80, 81, 82)', 'Profile colors changed');
             root.style.setProperty('--colors', 'on');
             check(color(sidebar) !== transparent && image(sidebar) === 'none', 'System24 custom palette was overridden');
+            const tag = getComputedStyle(document.querySelector('.tagText_k8jyN7'));
+            const username = getComputedStyle(document.querySelector('#username'));
+            check(tag.letterSpacing === '0.36px' && username.letterSpacing !== tag.letterSpacing, 'Server tag spacing is not isolated');
             result.textContent = 'PASS: native gradient, solid theme, custom palette, borders, and selection';
         } catch (error) {
             result.textContent = `FAIL: ${error.message}`;
