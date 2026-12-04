@@ -1,0 +1,142 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>System24 background ownership: synthetic baseline comparison</title>
+<style id="synthetic-discord-baseline">
+/* Deliberately synthetic: these sentinels detect ownership, not Discord UI fidelity. */
+/* Freeze transitions so snapshots compare settled states, not native startup fades. */
+*, *::before, *::after { transition: none !important; animation: none !important; }
+:root { --colors: off; --background-base-lower: rgb(31,32,33); --border-subtle: rgb(57,58,59); --control-primary-background-default: rgb(42,72,102); --notice-background-warning: rgb(142,92,42); --interactive-background-selected: rgb(62,72,82); }
+:root.theme-light { --background-base-lower: rgb(231,232,233); --control-primary-background-default: rgb(142,172,202); --notice-background-warning: rgb(242,192,142); --interactive-background-selected: rgb(162,172,182); }
+:where(html, body, #app-mount, [data-probe]) { background-color: var(--background-base-lower); background-image: linear-gradient(37deg, rgb(20,40,60), rgb(80,100,120)); background-size: 137px 83px; background-position: 13px 17px; background-repeat: repeat-x; background-clip: padding-box; background-origin: content-box; background-attachment: local; background-blend-mode: multiply; }
+:where([data-probe]) { min-height: 16px; }
+:where(.custom-theme-background) { --background-gradient-high: linear-gradient(#302040,#602050); --background-gradient-chat: linear-gradient(#102040,#402050); --background-gradient-lower: linear-gradient(#203040,#502050); --background-gradient-lowest: linear-gradient(#708090,#905070); }
+:where(.custom-theme-background [data-probe]) { background-image: linear-gradient(113deg, rgb(97,53,121), rgb(31,83,147)); }
+:where(.custom-user-profile-theme) { background-color: rgb(80,81,82); background-image: linear-gradient(#125436,#325878); }
+:where(.control-probe) { background-color: var(--control-primary-background-default); }
+:where(.warning-probe) { background-color: var(--notice-background-warning); }
+:where(.selection-probe) { background-color: var(--interactive-background-selected); }
+:where(html, body, #app-mount, [data-probe])::before, :where([data-probe])::after { content: ''; background-color: rgb(93,73,53); background-image: linear-gradient(#192837,#564738); background-size: 41px 29px; background-position: 3px 7px; background-repeat: no-repeat; background-clip: content-box; background-origin: padding-box; background-attachment: fixed; }
+:where(html, body, #app-mount, [data-probe])::selection { background-color: rgb(120,80,160); }
+</style>
+<main id="app-mount">
+ <div data-probe="app-background" class="bg_Fd0FEH"></div>
+ <div data-probe="gradient-layer" class="chatGradient_8AE1Qq"></div>
+ <nav data-probe="sidebar" class="sidebarList_pog62O"><div data-probe="channel-inner" class="container_H5ozaj"><header data-probe="server-header" class="header_XH4OpX"></header><div data-probe="selected-channel" class="selection-probe selected-row"></div></div></nav>
+ <div data-probe="page" class="page_pog62O"><div data-probe="chat-outer" class="chat_z_gUBg"><header data-probe="chat-header" class="subtitleContainer_z_gUBg"><div data-probe="title-inner" class="title_z_gUBg"></div></header><section data-probe="chat" class="chatContent_z_gUBg"><section data-probe="messages" class="messagesWrapper_8AE1Qq"></section><div data-probe="chatbar" class="form_z_gUBg"><div data-probe="slowmode" class="typing_U9Tvvz"></div><div data-probe="input" class="channelTextArea_z_gUBg"><div data-probe="chatbar-inner" class="themedBackground_2x8-Qn"></div></div></div></section><div class="content_z_gUBg"><aside data-probe="profile-aside" class="aside_HbUF2J"><div data-probe="profile" class="outer_P1YEjQ user-profile-sidebar"></div></aside><aside><div data-probe="custom-profile" class="outer_P1YEjQ user-profile-sidebar custom-user-profile-theme"></div></aside></div></div></div>
+ <div data-probe="friends-outer" class="container_zrUwGA"><div data-probe="friends-tabs" class="tabBody_zrUwGA"><section data-probe="friends" class="peopleColumn_zrUwGA"></section><section data-probe="active" class="nowPlayingColumn_zrUwGA"><div data-probe="active-inner" class="container_GNEh_C"></div></section></div></div>
+ <div data-probe="members" class="members_86es0b"><div data-probe="member" class="member_86es0b"></div></div>
+ <div data-probe="dm-list" class="privateChannels_u88IQl"><div data-probe="dm-scroller" class="scroller_Bce46W"></div></div>
+ <div data-probe="settings" class="standardSidebarView_jnk11m"><div data-probe="settings-region" class="contentRegion_jnk11m"><div data-probe="settings-scroller" class="contentRegionScroller_jnk11m"></div></div></div>
+ <div data-probe="menu" class="menu_c1e9c4 menu_CwL6Qc"><div data-probe="menu-item" role="menuitem" class="item_c1e9c4 colorDefault_c1e9c4"></div></div>
+ <div data-probe="profile-popout" class="outer_P1YEjQ user-profile-popout"><div data-probe="profile-overlay" class="inner_P1YEjQ"></div></div>
+ <div class="content_oDjP9R" style="color: rgb(200,201,202)"><div class="spinner_oDjP9R"></div></div>
+ <div data-probe="menu-current" class="menu_M3qk4j"><div data-probe="submenu-current" class="submenuPaddingContainer_M3qk4j"><div data-probe="submenu-menu" class="menu_M3qk4j"></div></div></div>
+ <div data-probe="profile-root" class="root_NxZlvf"></div>
+ <div class="container_g6VwXp"><button data-probe="mute-control" class="button_Y-8oZW enabled_Y-8oZW redGlow_Y-8oZW control-probe">Mute</button></div>
+ <div data-probe="checkbox" class="checkbox_f525d3 control-probe"></div>
+ <div data-probe="stacked-bars" class="stackedBars_2x8-Qn"></div>
+ <div data-probe="highlight" class="flashOverlay_EajVQV"></div>
+ <div data-probe="chat-warning" class="wrapper_ST_Y69 warning-probe"></div>
+ <div data-probe="modal" class="container_dvN-MP"></div>
+ <div data-probe="search" class="searchResultsWrap_QHVbp3"></div>
+ <div id="vc-spotify-player" data-probe="spotify"></div>
+ <button data-probe="control" class="control-probe button__201d5 lookFilled__201d5 colorBrand__201d5">Control</button>
+ <div data-probe="warning" class="warning-probe notice_Q02kKo"></div>
+ <div id="bd-notices"><div data-probe="bd-warning" class="bd-notice warning-probe"><div data-probe="bd-close" class="bd-notice-close"></div></div></div>
+ <div data-probe="selection" class="selection-probe">Selection sentinel</div>
+ <div data-probe="resize" class="resizeHandle_FrbQJp"></div>
+ <div data-probe="discovery" class="backdrop_Y0eJLL"></div>
+ <div data-probe="warning-header" class="chatHeaderBar_rsucr8 warning-probe"></div>
+</main>
+<pre id="result">PENDING</pre>
+<script>
+(async () => {
+ const properties = ['backgroundColor','backgroundImage','backgroundSize','backgroundPosition','backgroundPositionX','backgroundPositionY','backgroundRepeat','backgroundClip','backgroundOrigin','backgroundAttachment','backgroundBlendMode'];
+ const targets = [document.documentElement, document.body, document.querySelector('#app-mount'), ...document.querySelectorAll('[data-probe]')];
+ const modes = ['dark','light','dark-gradient','light-gradient'].flatMap(mode => ['off','separated'].map(chatbar => `${mode}/${chatbar}`));
+ const root = document.documentElement;
+ const setMode = mode => {
+  document.body.style.setProperty('--custom-chatbar', mode.split('/')[1]);
+  for (const element of [root,document.body,document.querySelector('#app-mount')]) {
+   element.classList.toggle('theme-light', mode.startsWith('light'));
+   element.classList.toggle('theme-dark', !mode.startsWith('light'));
+   element.classList.toggle('custom-theme-background', mode.split('/')[0].endsWith('gradient'));
+  }
+ };
+ const setColors = value => { for (const element of [root,document.body]) element.style.setProperty('--colors',value); };
+ const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+ const snapshot = () => Object.fromEntries(targets.flatMap(element => ['', '::before', '::after', '::selection'].map(pseudo => {
+  const style = getComputedStyle(element, pseudo || null);
+  return [(element.dataset.probe || element.id || element.tagName) + pseudo, Object.fromEntries(properties.map(property => [property, style[property]]))];
+ })));
+ const baseline = {};
+ try {
+  const nativeCSS = new URLSearchParams(location.search).get('native-css');
+  if (nativeCSS) {
+   const native = document.createElement('link'); native.rel = 'stylesheet'; native.href = nativeCSS;
+   await new Promise((resolve,reject) => { native.onload = resolve; native.onerror = () => reject(Error('Optional native stylesheet did not load')); document.head.prepend(native); });
+  }
+  setColors('off');
+  for (const mode of modes) { setMode(mode); await frame(); baseline[mode] = snapshot(); }
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '../build/system24-native.css';
+  await new Promise((resolve,reject) => { link.onload = resolve; link.onerror = () => reject(Error('build/system24-native.css did not load')); document.head.append(link); });
+  // Public settings and fork rules must also leave native backgrounds alone.
+  const fork = document.createElement('link');
+  fork.rel = 'stylesheet';
+  fork.href = '../theme/system24.theme.css';
+  await new Promise((resolve,reject) => { fork.onload = resolve; fork.onerror = () => reject(Error('theme/system24.theme.css did not load')); document.head.append(fork); });
+  const differences = [];
+  if (!document.querySelector('.chatContent_z_gUBg:has(> .form_z_gUBg > .typing_U9Tvvz) .messagesWrapper_8AE1Qq')) throw Error('Slowmode overlay trigger is missing');
+  let assertions = 0;
+  for (const mode of modes) {
+   setMode(mode);
+   setColors('off');
+   await frame();
+   const frameStyle = getComputedStyle(document.querySelector('[data-probe=messages]'));
+   if (mode.endsWith('/separated') && (frameStyle.borderTopWidth !== '2px' || frameStyle.borderTopLeftRadius !== '0px')) throw Error('Square message frame was lost');
+   const logo = getComputedStyle(document.querySelector('.content_oDjP9R'), '::before');
+   if (logo.webkitTextFillColor === 'rgba(0, 0, 0, 0)') throw Error('ASCII loader became invisible');
+   const actual = snapshot();
+   for (const [target, expected] of Object.entries(baseline[mode])) for (const property of properties) {
+    assertions++;
+    if (expected[property] !== actual[target][property]) differences.push({mode,target,property,expected:expected[property],actual:actual[target][property]});
+   }
+  }
+  if (differences.length) throw Error(`${differences.length} native background changes: ${JSON.stringify(differences.slice(0,40))}`);
+  const backgroundFlags = ['--panel-blur','--transparency-tweaks','--background-image','--remove-bg-layer','--custom-window-controls'];
+  for (const flag of backgroundFlags) document.body.style.setProperty(flag,'on');
+  document.body.style.setProperty('--custom-dms-icon','custom');
+  for (const mode of modes) {
+   setMode(mode); setColors('off'); await frame();
+   const actual = snapshot();
+   for (const [target, expected] of Object.entries(baseline[mode])) for (const property of properties) {
+    assertions++;
+    if (expected[property] !== actual[target][property]) throw Error(`${mode}: background opt-in flag changed native ${target}.${property}`);
+   }
+   if (getComputedStyle(document.querySelector('[data-probe=gradient-layer]')).display === 'none') throw Error('Theme hid a native gradient layer');
+  }
+  for (const flag of [...backgroundFlags,'--custom-dms-icon']) document.body.style.removeProperty(flag);
+  const paletteChecks = [];
+  for (const mode of modes) {
+   setMode(mode);
+   setColors('on');
+   await frame();
+   const palette = snapshot();
+   if (mode.endsWith('/separated') && palette['messages::before'].backgroundColor === baseline[mode]['messages::before'].backgroundColor) throw Error(`${mode}: Slowmode overlay palette guard did not activate`);
+   for (const target of ['app-background','sidebar','bd-warning']) {
+    if (palette[target].backgroundColor === baseline[mode][target].backgroundColor) throw Error(`${mode}: --colors:on did not activate ${target} palette`);
+    paletteChecks.push(`${mode}:${target}`);
+   }
+   setColors('off');
+   await frame();
+   if (JSON.stringify(snapshot()) !== JSON.stringify(baseline[mode])) throw Error(`${mode}: on/off round trip changed native backgrounds`);
+  }
+  window.backgroundOwnershipResult = {assertions, paletteChecks, modes, targetCount:targets.length, synthetic:true};
+  document.querySelector('#result').textContent = `PASS: ${assertions} native background comparisons, ${paletteChecks.length} palette controls, ${modes.length} on/off round trips. Synthetic ownership only, not real Discord UI fidelity.`;
+ } catch (error) {
+  document.querySelector('#result').textContent = `FAIL: ${error.message}`;
+ } finally { setColors('off'); }
+})();
+</script>

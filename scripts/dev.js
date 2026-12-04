@@ -31,7 +31,7 @@ function processFiles() {
 
 processFiles();
 
-const watcher = chokidar.watch([baseFile, `${srcDir}/**/*.css`], { ignoreInitial: true });
+const watcher = chokidar.watch([baseFile, `${srcDir}/**/*.css`, path.join(root, 'vendor/*.css')], { ignoreInitial: true });
 watcher
     .on('all', (event, file) => {
         console.log(`${event}: ${path.relative(root, file)}`);

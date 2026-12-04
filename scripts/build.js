@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-
 const config = require('./theme.config');
 
 const root = path.join(__dirname, '..');
@@ -14,16 +13,14 @@ function validateSourceFiles() {
         .sort((a, b) => a.localeCompare(b));
     const configured = [...config.sourceFiles].sort((a, b) => a.localeCompare(b));
     if (JSON.stringify(discovered) !== JSON.stringify(configured)) {
-        throw new Error(
-            `CSS source list mismatch.\nConfigured: ${configured.join(', ')}\nDiscovered: ${discovered.join(', ')}`,
-        );
+        throw new Error(`CSS source list mismatch.\nConfigured: ${configured.join(', ')}\nDiscovered: ${discovered.join(', ')}`);
     }
 }
 
 function buildSource() {
     validateSourceFiles();
     const combined = config.sourceFiles
-        .map((file) => `/* ${file} */\n${fs.readFileSync(path.join(srcDir, file), 'utf8')}\n`)
+        .map((file) => `/* ${file} */\n${fs.readFileSync(path.join(srcDir, file), 'utf8').replace(/\r\n/g, '\n')}\n`)
         .join('');
     fs.mkdirSync(path.dirname(buildFile), { recursive: true });
     fs.writeFileSync(buildFile, combined);
@@ -31,13 +28,7 @@ function buildSource() {
 }
 
 function buildCombinedTheme() {
-    const compiled = buildSource();
-    const base = fs.readFileSync(baseFile, 'utf8');
-    const matches = base.split(config.buildImport).length - 1;
-    if (matches !== 1) {
-        throw new Error(`Expected exactly one build import in ${baseFile}; found ${matches}`);
-    }
-    return base.replace(config.buildImport, compiled);
+    return require('./build-native').buildNative();
 }
 
 if (require.main === module) {

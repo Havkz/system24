@@ -89,7 +89,7 @@ server.listen(PORT, HOST, () => {
     console.log(`  agents: evaluate_script sourcePath=${applyFile}`);
 });
 
-const watcher = chokidar.watch([baseFile, `${srcDir}/**/*.css`], { ignoreInitial: true });
+const watcher = chokidar.watch([baseFile, `${srcDir}/**/*.css`, path.join(root, 'vendor/*.css')], { ignoreInitial: true });
 watcher
     .on('all', (event, file) => rebuild(`${event} ${path.relative(root, file)}`))
     .on('error', (error) => console.error(`Watcher error: ${error}`));

@@ -2,7 +2,9 @@
 	"name": "systemtheme",
 	"version": "2.1.0",
 	"scripts": {
-		"build": "node scripts/build.js",
+		"build": "node scripts/build.js && node scripts/build-native.js",
+		"test": "node tests/build-native.test.cjs && node tests/background-ownership.cjs --static",
+		"test:browser": "node tests/background-ownership.cjs",
 		"dev": "node scripts/dev.js",
 		"serve": "node scripts/serve.js",
 		"screenshot": "node scripts/screenshot-flavors.js",
@@ -12,6 +14,7 @@
 	"license": "MIT",
 	"devDependencies": {
 		"chokidar": "^3.6.0",
-		"dotenv": "^16.4.5"
+		"dotenv": "^16.4.5",
+		"postcss": "8.5.34"
 	}
 }
