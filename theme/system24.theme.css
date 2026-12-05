@@ -2,7 +2,7 @@
  * @name system24 (Havkz Edition)
  * @description A TUI-style Discord theme with square panel frames, softer hover glows, and native colors by default.
  * @author refact0r
- * @version 2.1.1
+ * @version 2.1.2
  * @invite nz87hXyvcy
  * @website https://github.com/Havkz/system24
  * @source https://github.com/Havkz/system24/blob/main/theme/system24.theme.css
@@ -3389,15 +3389,13 @@ body {
     .content_z_gUBg > aside:has(> .outer_P1YEjQ) {
         border-radius: 0 !important;
 
-        /* Feather the label backdrop while keeping the frame out of the text. */
+        /* Text sits in the frame's cutout instead of covering it with a painted patch. */
         &::after {
-            top: -14px;
-            left: 4px;
-            padding: 4px 8px;
-            mask-image:
-                linear-gradient(90deg, transparent, black 7px, black calc(100% - 7px), transparent),
-                linear-gradient(transparent, black 4px, black calc(100% - 4px), transparent);
-            mask-composite: intersect;
+            top: -10px;
+            left: 10px;
+            @container root style(--colors: on) {
+            background-color: transparent;
+            }
             pointer-events: none;
             box-shadow: none;
             text-shadow: none;
@@ -3420,17 +3418,15 @@ body {
             display: block;
             position: absolute;
             color: var(--label-color);
-            @container root style(--colors: on) {
-            background-color: var(--background-base-low);
-            }
             z-index: 100;
             font-size: 16px;
             font-weight: var(--label-font-weight);
             transition: color var(--border-hover-transition);
         }
 
+        /* Keep the same inset as other labels, accounting for the profile card's own gap. */
         &.aside_HbUF2J:has(> .outer_P1YEjQ.user-profile-sidebar)::after {
-            left: calc(var(--gap) + 4px);
+            left: calc(var(--gap) + 10px);
         }
 
         &:has(> .outer_P1YEjQ:hover)::after {
@@ -3438,7 +3434,89 @@ body {
         }
     }
 
-    /* The full-width account row and its nameplate sit flush against the frame. */
+    .guilds_pog62O { --system24-label-span: 3ch; }
+    .panels_pog62O, .messagesWrapper_8AE1Qq, .peopleColumn_zrUwGA { --system24-label-span: 4ch; }
+    .channelTextArea_z_gUBg { --system24-label-span: 5ch; }
+    .content_z_gUBg > aside > .outer_P1YEjQ,
+    .subtitleContainer_z_gUBg,
+    .content_z_gUBg > .membersWrap_86es0b,
+    .container_86es0b,
+    .container_zrUwGA > .container_ybUK7Z { --system24-label-span: 7ch; }
+    .sidebarList_pog62O, .nowPlayingColumn_zrUwGA { --system24-label-span: 8ch; }
+    .container_FrbQJp > .container_ybUK7Z { --system24-label-span: 6ch; }
+    .callContainer_hbKzX7 { --system24-label-span: 2ch; }
+
+    :is(
+        .guilds_pog62O,
+        .panels_pog62O,
+        .sidebarList_pog62O,
+        .subtitleContainer_z_gUBg:where(:not(.topControls_rTsZa_.controlSection_rTsZa_ *)),
+        .messagesWrapper_8AE1Qq,
+        .channelTextArea_z_gUBg,
+        .content_z_gUBg > .membersWrap_86es0b,
+        .container_86es0b,
+        .container_zrUwGA > .container_ybUK7Z,
+        .peopleColumn_zrUwGA,
+        .nowPlayingColumn_zrUwGA,
+        .container_FrbQJp > .container_ybUK7Z,
+        .callContainer_hbKzX7,
+        .content_z_gUBg > aside > .outer_P1YEjQ
+    ) {
+        --system24-frame-color: var(--border-subtle);
+        border-top-color: transparent !important;
+        box-shadow: none !important;
+
+        /* Mask only the painted frame, leaving the panel and native gradients intact.
+           The masks extend 24px past the box so they do not clip the outer glow. */
+        &::before {
+            content: '';
+            position: absolute;
+            inset: calc(-1 * var(--border-thickness));
+            width: auto;
+            height: auto;
+            box-sizing: border-box;
+            border: 0;
+            border-top: var(--border-thickness) solid var(--system24-frame-color);
+            border-radius: 0;
+            pointer-events: none;
+            z-index: 3;
+            mask:
+                linear-gradient(90deg, #000 22px, transparent 32px,
+                    transparent calc(39px + var(--system24-label-span)), #000 calc(49px + var(--system24-label-span))) center / calc(100% + 48px) calc(100% + 48px) no-repeat no-clip,
+                linear-gradient(transparent 32px, #000 44px) center / calc(100% + 48px) calc(100% + 48px) no-repeat no-clip;
+            transition: border-color var(--border-hover-transition), box-shadow var(--border-hover-transition);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                --system24-frame-color: var(--border-hover);
+            }
+            &:hover::before {
+                box-shadow:
+                    0 0 6px color-mix(in srgb, var(--system24-glow-color, var(--border-hover)) 65%, transparent),
+                    0 0 18px color-mix(in srgb, var(--system24-glow-color, var(--border-hover)) 36%, transparent);
+            }
+        }
+    }
+
+    /* The profile label is on the aside, but its frame belongs to the card. */
+    .content_z_gUBg > aside > .outer_P1YEjQ {
+        position: relative;
+        overflow: visible;
+    }
+
+    /* Give the chat frame its own layer instead of reusing Midnight's typing backdrop. */
+    .chatContent_z_gUBg:has(> .form_z_gUBg > .typing_U9Tvvz) .messagesWrapper_8AE1Qq::before {
+        inset: calc(-1 * var(--border-thickness));
+        height: auto;
+        @container root style(--colors: on) {
+        background: none;
+        }
+        border-radius: 0;
+        z-index: 3;
+    }
+
+    /* Keep the full-width account row and its nameplate flush against the frame. */
     .panels_pog62O .container_g6VwXp,
     .panels_pog62O .container_g6VwXp .container_AFi54G {
         border-radius: 0 !important;

@@ -19,6 +19,7 @@
 :where(html, body, #app-mount, [data-probe])::selection { background-color: rgb(120,80,160); }
 </style>
 <main id="app-mount">
+ <nav class="guilds_pog62O"></nav><section class="panels_pog62O"></section>
  <div data-probe="app-background" class="bg_Fd0FEH"></div>
  <div data-probe="gradient-layer" class="chatGradient_8AE1Qq"></div>
  <nav data-probe="sidebar" class="sidebarList_pog62O"><div data-probe="channel-inner" class="container_H5ozaj"><header data-probe="server-header" class="header_XH4OpX"></header><div data-probe="selected-channel" class="selection-probe selected-row"></div></div></nav>
@@ -88,6 +89,18 @@
   fork.href = '../theme/system24.theme.css';
   await new Promise((resolve,reject) => { fork.onload = resolve; fork.onerror = () => reject(Error('theme/system24.theme.css did not load')); document.head.append(fork); });
   const differences = [];
+  const frames = ['.guilds_pog62O', '.sidebarList_pog62O', '.subtitleContainer_z_gUBg', '.messagesWrapper_8AE1Qq', '.channelTextArea_z_gUBg', '.panels_pog62O', '.outer_P1YEjQ.user-profile-sidebar'];
+  const profile = '.outer_P1YEjQ.user-profile-sidebar';
+  for (const selector of frames) {
+   const panel = document.querySelector(selector);
+   const frame = getComputedStyle(panel, '::before');
+   const label = getComputedStyle(selector === profile ? panel.parentElement : panel, '::after');
+   if (getComputedStyle(panel).borderTopColor !== 'rgba(0, 0, 0, 0)' || frame.borderTopStyle !== 'solid' || !frame.maskImage.startsWith('linear-gradient(90deg') || !frame.maskImage.includes('rgba(0, 0, 0, 0) 32px') || frame.pointerEvents !== 'none' || label.maskImage !== 'none') throw Error(`Missing independent label cutout: ${selector}`);
+  }
+  document.body.style.setProperty('--panel-labels', 'off');
+  await frame();
+  if (getComputedStyle(document.querySelector('.sidebarList_pog62O'), '::before').maskImage !== 'none') throw Error('Label cutout should be disabled with panel labels');
+  document.body.style.removeProperty('--panel-labels');
   if (!document.querySelector('.chatContent_z_gUBg:has(> .form_z_gUBg > .typing_U9Tvvz) .messagesWrapper_8AE1Qq')) throw Error('Slowmode overlay trigger is missing');
   let assertions = 0;
   for (const mode of modes) {
