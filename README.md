@@ -15,7 +15,7 @@ A fork of [refact0r/system24](https://github.com/refact0r/system24) that keeps t
 
 ## Install in BetterDiscord
 
-1. Download [`system24.theme.css`](https://raw.githubusercontent.com/Havkz/system24/main/theme/system24.theme.css) using **Save link as**.
+1. Open the fork’s [Releases page](https://github.com/Havkz/system24/releases) and download `system24.theme.css` under **Assets**, or [download v2.1.1 directly](https://github.com/Havkz/system24/releases/download/v2.1.1/system24.theme.css). Use the CSS asset, not a source archive.
 2. Open **User Settings → BetterDiscord → Themes → Open Themes Folder** and copy the file there. If replacing an existing `system24.theme.css`, save a backup outside that folder first.
 3. Disable the original System24 theme if it is active, then enable **system24 (Havkz Edition)**.
 
